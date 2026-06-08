@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@100..800&display=swap');
+
+:root {
+  --bg-dark: #020203;
+  --bg-panel: #0a0a0c;
+  --accent-gold: #cfa861;
+  --text-main: #ffffff;
+  --text-muted: #888888;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* --- SOOTHING ANIMATIONS --- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(207, 168, 97, 0.2); }
+  70% { box-shadow: 0 0 20px 10px rgba(207, 168, 97, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(207, 168, 97, 0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.option-btn {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 1.2rem 1.5rem;
+  border-radius: 4px;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.option-btn:hover {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+}
+
+.option-btn.selected {
+  background: rgba(207, 168, 97, 0.05);
+  border-color: var(--accent-gold);
+  color: var(--text-main);
+}
+
+.option-letter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-gold);
+  opacity: 0.7;
+}
+
+.action-btn {
+  background: var(--accent-gold);
+  color: #000;
+  border: none;
+  padding: 1rem 3rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.action-btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  animation: pulseGlow 1.5s infinite;
+}
+
+.action-btn:disabled {
+  background: #333;
+  color: #666;
+  cursor: not-allowed;
+  transform: none;
+  animation: none;
+}
